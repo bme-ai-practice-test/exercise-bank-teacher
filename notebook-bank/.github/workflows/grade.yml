@@ -1,0 +1,40 @@
+name: grade-all
+on:
+  workflow_dispatch:
+    inputs:
+      exercises:
+        description: "Exercise ids, space separated"
+        required: true
+        default: "ex01 ex03 ex13"
+jobs:
+  grade:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Only what grading needs. teacher/ (reference solutions) is NOT checked out.
+          sparse-checkout: |
+            grading
+            tests
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install nbformat pytest scikit-learn numpy scipy
+
+      - name: "Step 1: download notebooks (the only step with the token)"
+        env:
+          GRADE_TOKEN: ${{ secrets.GRADE_TOKEN }}
+          ORG: bme-ai-practice-test
+          REPO_PREFIX: aip26-hw38-student
+        run: python grading/fetch_notebooks.py
+
+      - name: "Step 2: grade (student code runs here, no secrets)"
+        env:
+          EXERCISES: ${{ inputs.exercises }}
+        run: python grading/grade_all.py submissions $EXERCISES
+
+      - name: Upload results
+        uses: actions/upload-artifact@v4
+        with:
+          name: results
+          path: results.csv
