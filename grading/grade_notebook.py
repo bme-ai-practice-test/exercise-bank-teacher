@@ -5,13 +5,15 @@ Usage: python grade_notebook.py <notebook.ipynb> <ex01|ex03|ex13> [tests_dir]
 1. Collects the code of all cells tagged solution-<ex>, in notebook order.
 2. Checks that it compiles (a clear message for syntax errors).
 3. Runs the hidden test file for that exercise against the collected code.
-Exit code 0 = all tests passed, 1 = failed, 2 = bad input or syntax error.
+Exit code 0 = all tests passed, 1 = failed, 2 = bad input or syntax error, 3 = timeout.
 """
 import os
 import subprocess
 import sys
 
 import nbformat
+
+TIMEOUT_SECONDS = int(os.environ.get("GRADE_TIMEOUT", "120"))
 
 nb_path, ex = sys.argv[1], sys.argv[2]
 here = os.path.dirname(os.path.abspath(__file__))
@@ -39,5 +41,10 @@ with open(sol_path, "w", encoding="utf-8") as f:
 
 test_file = os.path.join(tests_dir, f"test_{ex}.py")
 env = dict(os.environ, SOLUTION_PATH=sol_path)
-rc = subprocess.call([sys.executable, "-m", "pytest", test_file, "-q", "--no-header", "-p", "no:cacheprovider"], env=env)
+try:
+    rc = subprocess.run([sys.executable, "-m", "pytest", test_file, "-q", "--no-header", "-p", "no:cacheprovider"],
+                        env=env, timeout=TIMEOUT_SECONDS).returncode
+except subprocess.TimeoutExpired:
+    print(f"Timed out after {TIMEOUT_SECONDS}s (infinite loop?)")
+    sys.exit(3)
 sys.exit(0 if rc == 0 else 1)
