@@ -2,6 +2,9 @@ import json
 import os
 import sys
 
+# These tests check the grading pipeline, not the data. Local mode lets them run without the OpenML snapshot.
+os.environ.setdefault("ALLOW_BUNDLED", "1")
+
 import nbformat
 
 HERE = os.path.dirname(os.path.abspath(__file__))

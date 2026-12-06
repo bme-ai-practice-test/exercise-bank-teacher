@@ -11,7 +11,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-STATUS = {0: "pass", 1: "fail", 2: "invalid", 3: "timeout"}
+STATUS = {0: "pass", 1: "fail", 2: "invalid", 3: "timeout", 4: "infra_error"}
 FIELDS = ["repo", "exercise", "status", "passed", "failed", "failing_tests", "message"]
 
 

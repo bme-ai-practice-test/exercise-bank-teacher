@@ -4,7 +4,7 @@ import re
 import sys
 
 import numpy as np
-from sklearn.datasets import load_breast_cancer, load_wine
+from datasets_shim import load_breast_cancer, load_wine
 
 def load_solution():
     spec = importlib.util.spec_from_file_location("solution", os.environ["SOLUTION_PATH"])

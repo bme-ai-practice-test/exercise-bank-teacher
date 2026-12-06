@@ -5,7 +5,7 @@ Usage: python grade_notebook.py <notebook.ipynb> <ex01|ex03|ex13> [tests_dir]
 1. Collects the code of all cells tagged solution-<ex>, in notebook order.
 2. Checks that it compiles (a clear message for syntax errors).
 3. Runs the hidden test file for that exercise against the collected code.
-Exit code 0 = all tests passed, 1 = failed, 2 = bad input or syntax error, 3 = timeout.
+Exit code 0 = all tests passed, 1 = failed, 2 = bad input or syntax error, 3 = timeout, 4 = infrastructure error (no data snapshot).
 """
 import os
 import subprocess
@@ -32,6 +32,12 @@ try:
 except SyntaxError as e:
     print(f"Syntax error in your {ex} cell: line {e.lineno}: {e.msg}")
     sys.exit(2)
+
+# Infrastructure check: the OpenML snapshot must exist (unless local bundled mode is on).
+snapshot_dir = os.path.join(here, "..", "data")
+if os.environ.get("ALLOW_BUNDLED") != "1" and not any(f.endswith(".npz") for f in os.listdir(snapshot_dir) if os.path.isdir(snapshot_dir)):
+    print("INFRASTRUCTURE ERROR: no OpenML snapshot in data/. Run tools/snapshot_openml.py and commit data/.")
+    sys.exit(4)
 
 out_dir = os.path.join(here, "..", "build")
 os.makedirs(out_dir, exist_ok=True)

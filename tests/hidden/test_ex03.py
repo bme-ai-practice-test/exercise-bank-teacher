@@ -2,7 +2,7 @@ import importlib.util
 import os
 
 import numpy as np
-from sklearn.datasets import load_breast_cancer
+from datasets_shim import load_breast_cancer
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import StratifiedKFold, cross_val_score
 from sklearn.pipeline import Pipeline

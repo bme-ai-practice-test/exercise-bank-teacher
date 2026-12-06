@@ -12,10 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # Only what grading needs. teacher/ (reference solutions) is NOT checked out.
+          # Only what grading needs: grading code, hidden tests, and the OpenML snapshot. teacher/ is NOT checked out.
           sparse-checkout: |
             grading
             tests
+            data
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

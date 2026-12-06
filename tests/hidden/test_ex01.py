@@ -39,7 +39,7 @@ def test_inputs_not_modified():
 
 
 def test_matches_reference_on_real_data():
-    from sklearn.datasets import load_breast_cancer
+    from datasets_shim import load_breast_cancer
     m = load_solution()
     X = load_breast_cancer().data.astype(float)
     rng = np.random.default_rng(0)
