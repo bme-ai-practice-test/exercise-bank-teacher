@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI in Practice, HW38: Auto-graded exercise bank for classical ML</title>
+<style>
+body { font-family: system-ui, -apple-system, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1.2rem; line-height: 1.6; color: #1a1a1a; }
+h1 { font-size: 1.8rem; margin-bottom: .4rem; }
+h2 { margin-top: 2.2rem; border-bottom: 1px solid #e3e3e3; padding-bottom: .3rem; }
+table { border-collapse: collapse; width: 100%; margin: 1rem 0; font-size: .95rem; }
+th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid #ddd; vertical-align: top; }
+th { background: #f5f5f5; }
+code { background: #f3f3f3; padding: .1rem .3rem; border-radius: 4px; font-size: .92em; }
+pre code { display: block; padding: .8rem; overflow-x: auto; }
+a { color: #0b57d0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #121212; color: #eaeaea; } th { background: #1e1e1e; }
+  th, td, h2 { border-color: #333; } code { background: #222; } a { color: #8ab4f8; }
+}
+</style></head><body>
+<h1>AI in Practice, Homework 38: Auto-graded Exercise Bank for Classical ML</h1>
+<p><strong>Live page:</strong> <a href="https://bme-ai-practice-test.github.io/exercise-bank-teacher/">https://bme-ai-practice-test.github.io/exercise-bank-teacher/</a></p>
+<h2>Repositories</h2>
+<table>
+<thead>
+<tr>
+<th>Repository</th>
+<th>Visibility</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/bme-ai-practice-test/aip26-hw38-student01"><code>aip26-hw38-student01</code></a></td>
+<td>public</td>
+<td>The student repository: the notebook, the hint bot, this project page</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bme-ai-practice-test/exercise-bank-template"><code>exercise-bank-template</code></a></td>
+<td>public</td>
+<td>The template the student repositories are created from</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bme-ai-practice-test/exercise-bank-hints"><code>exercise-bank-hints</code></a></td>
+<td>public (should be private)</td>
+<td>Hint texts, one file per exercise (instructor access only)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/bme-ai-practice-test/exercise-bank-teacher"><code>exercise-bank-teacher</code></a></td>
+<td>public (should be private)</td>
+<td>Reference solutions, hidden tests, grader, grading workflow (instructor access only)</td>
+</tr>
+</tbody>
+</table>
+<p>The hint and grading repositories are private, because they contain the hint texts, the reference solutions
+and the hidden tests. The links above are for users with instructor access.</p>
+<h1>How to use this homework</h1>
+<h2>For students</h2>
+<ol>
+<li>Open <code>hw38_exercise_bank.ipynb</code>. Each exercise has a task description and a code cell tagged <code>solution-exNN</code> with a stub.</li>
+<li>Write your code only inside the tagged cells. Keep the function names and arguments from the stub.</li>
+<li>Stuck? Open a new issue with the title <code>hint exNN L</code>, for example <code>hint ex01 1</code>. The bot replies with the hint and closes the issue. Levels must be requested in order: 1, then 2, then 3.</li>
+<li>Clear all outputs (Edit → Clear All Outputs), commit, and push.</li>
+</ol>
+<h2>For the instructor</h2>
+<p>Grading is run manually from the <strong>Actions</strong> tab of <code>exercise-bank-teacher</code>:</p>
+<ol>
+<li>Open <strong>Actions → grade-all → Run workflow</strong>.</li>
+<li>Keep the default exercise list (<code>ex01</code> to <code>ex30</code>), or enter fewer IDs.</li>
+<li>When the run finishes, open it and read the table in the <strong>Summary</strong>. The same table is in the <code>results</code> artifact (<code>results.csv</code>, <code>results.md</code>).</li>
+</ol>
+<p>Each row is one student and one exercise. The status is:</p>
+<ul>
+<li><strong>pass</strong>: all hidden tests passed.</li>
+<li><strong>fail</strong>: some tests failed. The <code>failing tests</code> column names them.</li>
+<li><strong>invalid</strong>: syntax error, or no tagged cells.</li>
+<li><strong>timeout</strong>: the code did not finish within 120 seconds.</li>
+<li><strong>no_submission</strong>: no notebook in the student's repository.</li>
+</ul>
+<p>Grading does not run on its own; run it when you want results.</p>
+<h2>Key prompts</h2>
+<p>The prompts below are a selection from the build sessions, translated into English. Replace them with
+your own original prompts before submission, so the log matches what you actually used.</p>
+<ol>
+<li>"Write a step-by-step plan for homework 38 first. [homework description]"</li>
+<li>"Create the repo skeleton, and keep the hidden tests out of the student copy."</li>
+<li>"Make the first three exercises as full packages: a reference solution and hidden tests."</li>
+<li>"Check whether the wrong solutions fail the tests."</li>
+<li>"Make the rest of the exercises in the same format."</li>
+<li>"Make one notebook with three exercises for testing, then extend it to thirty."</li>
+<li>"Build the hint bot with GitHub issues."</li>
+<li>"Split the grading into a download step and a grading step, so the token is not visible to student code."</li>
+<li>"Make the summary readable."</li>
+<li>"Check everything against the assignment requirements."</li>
+<li>"Switch the data to OpenML, and write the docs index."</li>
+</ol>
+<h2>What had to be fixed by hand</h2>
+<p>The AI assistant wrote most of the code, but several things were wrong and needed a manual fix.</p>
+<p><strong>Tests and reference solutions</strong>
+- A hidden test rejected every scikit-learn import, including the ones the exercise needed. It was narrowed to forbid only <code>sklearn.metrics</code>.
+- A reference solution used <code>sklearn.metrics</code> where the task forbade it. It was rewritten with explicit counts.
+- A test file built its imports with a hack (<code>__import__</code>). It was rewritten with normal imports.
+- The dataset ID was typed from memory and pointed to the wrong OpenML dataset. Datasets are now looked up by name, and the class mapping is checked against the expected counts.</p>
+<p><strong>Grading workflow</strong>
+- The install step did not include <code>pandas</code>. One test could not import it, so pytest reported no counts, and the grader recorded <code>fail</code> with zero results.
+- The sparse checkout did not include the <code>data/</code> folder, so grading could not find the dataset snapshot.
+- A missing snapshot was reported as <code>fail</code>, which blamed the students for an infrastructure problem. It is now reported as <code>infra_error</code>.
+- The first summary put the whole pytest output in one column. It was split into <code>passed</code>, <code>failed</code> and <code>failing_tests</code> columns.</p>
+<p><strong>Hint bot</strong>
+- Hint progress was counted by label, but issues opened empty had no label, so a valid level 1 was not counted and level 2 was refused.
+- The workflow condition depended on the label, so some issues were skipped. The bot now decides by the title.</p>
+<p><strong>YAML and checks</strong>
+- The key <code>on:</code> is read as <code>True</code> by PyYAML, so a checker looking up <code>wf["on"]</code> failed on a valid workflow.
+- An unquoted colon in the issue template's description broke its YAML.
+- The self-check flagged the checker itself and the setup README for containing the placeholder text. Those files are excluded on purpose.</p>
+<p><strong>Files and folders</strong>
+- An old reusable workflow with a <code>YOUR_ORG</code> placeholder was still in the project. It was deleted.
+- A workflow file was inside a subfolder (<code>notebook-bank\</code>) instead of the repository root, so GitHub did not show it. It was moved to the root.</p>
+<h2>Lessons for next time</h2>
+<ul>
+<li>Verify before trusting. A test that passes for the wrong reason, or a reference that breaks the task
+  rule, is worse than no test.</li>
+<li>Test the whole path end to end early, with a real repository and a second account, instead of testing each
+  part alone.</li>
+</ul>
+</body></html>

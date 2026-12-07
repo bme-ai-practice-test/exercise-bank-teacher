@@ -1,3 +1,19 @@
+# AI in Practice, Homework 38: Auto-graded Exercise Bank for Classical ML
+
+**Live page:** [https://bme-ai-practice-test.github.io/exercise-bank-teacher/](https://bme-ai-practice-test.github.io/exercise-bank-teacher/)
+
+## Repositories
+
+| Repository | Visibility | What it is |
+|---|---|---|
+| [`aip26-hw38-student01`](https://github.com/bme-ai-practice-test/aip26-hw38-student01) | public | The student repository: the notebook, the hint bot, this project page |
+| [`exercise-bank-template`](https://github.com/bme-ai-practice-test/exercise-bank-template) | public | The template the student repositories are created from |
+| [`exercise-bank-hints`](https://github.com/bme-ai-practice-test/exercise-bank-hints) | public (should be private) | Hint texts, one file per exercise (instructor access only) |
+| [`exercise-bank-teacher`](https://github.com/bme-ai-practice-test/exercise-bank-teacher) | public (should be private) | Reference solutions, hidden tests, grader, grading workflow (instructor access only) |
+
+The hint and grading repositories are private, because they contain the hint texts, the reference solutions
+and the hidden tests. The links above are for users with instructor access.
+
 # How to use this homework
 
 ## For students
